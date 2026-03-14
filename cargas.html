@@ -1,0 +1,42 @@
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "TU_API_KEY",
+authDomain: "TU_PROYECTO.firebaseapp.com",
+projectId: "TU_PROYECTO"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+async function cargarCargas(){
+
+const querySnapshot = await getDocs(collection(db,"cargas"));
+
+querySnapshot.forEach((doc)=>{
+
+const data = doc.data();
+
+const div = document.createElement("div");
+
+div.className="carga";
+
+div.innerHTML = `
+<h3>${data.origen} → ${data.destino}</h3>
+<p>Mercancía: ${data.mercancia}</p>
+<p>Peso: ${data.peso} toneladas</p>
+<p>Unidad: ${data.unidad}</p>
+`;
+
+document.body.appendChild(div);
+
+});
+
+}
+
+cargarCargas();
+
+</script>

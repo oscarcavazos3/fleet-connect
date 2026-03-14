@@ -1,0 +1,43 @@
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "TU_API_KEY",
+authDomain: "TU_PROYECTO.firebaseapp.com",
+projectId: "TU_PROYECTO"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const form = document.querySelector("form");
+
+form.addEventListener("submit", async (e) => {
+
+e.preventDefault();
+
+const origen = form[0].value;
+const destino = form[1].value;
+const mercancia = form[2].value;
+const peso = form[3].value;
+const unidad = form[4].value;
+const fecha = form[5].value;
+
+await addDoc(collection(db,"cargas"),{
+origen,
+destino,
+mercancia,
+peso,
+unidad,
+fecha
+});
+
+alert("Carga publicada");
+
+form.reset();
+
+});
+
+</script>
